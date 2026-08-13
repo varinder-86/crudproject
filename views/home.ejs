@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USER LIST</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <h1>USER LIST</h1>
+        <button class="btn btn-success mb-3" onclick="window.location.href='/add-contact'">Add Contact</button>
+        <div class="d-flex justify-content-between align-items-center mb-4">     
+            
+            <table class="table table-striped bordered">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Actions</th>
+
+                    </tr>
+                </thead>
+                <tbody>
+                    <%contacts.forEach(contact => 
+                    { %>
+                        <tr>
+                            <td><%= contact.name %></td>
+                            <td><%= contact.email %></td>
+                            <td><%= contact.phone %></td>
+                            <td>
+                                <a href="/show-contact/<%= contact._id %>" class="btn btn-primary">Show</a>
+                                <a href="/update-contact/<%= contact._id %>" class="btn btn-warning">Update</a>
+                                <a href="/delete-contact/<%= contact._id %>" class="btn btn-danger">Delete</a>
+                            </td>
+                        </tr>
+                    <%});%>                    
+                </tbody>    
+            </table>
+        </div>
+    </div>
+</body>
+</html>
